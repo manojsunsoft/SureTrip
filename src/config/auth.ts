@@ -1,9 +1,10 @@
-const googleClientId = '700079192616-27mu5kmqouia8pvhsem5pf48j67999qu.apps.googleusercontent.com';
+const googleWebClientId = '1098316256627-if4p3if96unafamt0tp3f3rr0274qdg8.apps.googleusercontent.com';
+const googleIosClientId = '700079192616-88m61ok7tl3ahue8l7p01ppjeb9u1t61.apps.googleusercontent.com';
 
 export const firebaseAuthConfig = {
-  googleWebClientId: googleClientId,
-  googleIosClientId: googleClientId,
-  googleReversedClientId: 'com.googleusercontent.apps.700079192616-27mu5kmqouia8pvhsem5pf48j67999qu',
+  googleWebClientId,
+  googleIosClientId,
+  googleReversedClientId: 'com.googleusercontent.apps.700079192616-88m61ok7tl3ahue8l7p01ppjeb9u1t61',
 };
 
 export const supportConfig = {

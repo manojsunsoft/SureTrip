@@ -95,10 +95,14 @@ export function useTrainDetails(trainId?: string, options: {skipEmpty?: boolean}
   return state;
 }
 
-export function useLiveTrainStatus(trainId?: string, options: {skipEmpty?: boolean} = {}) {
+export function useLiveTrainStatus(
+  trainId?: string,
+  options: {skipEmpty?: boolean; date?: string} = {},
+) {
   const [state, setState] = useState<RailwayQueryState<LiveTrainStatus>>({
     loading: false,
   });
+  const [refreshCount, setRefreshCount] = useState(0);
 
   useEffect(() => {
     if (!trainId?.trim()) {
@@ -114,7 +118,10 @@ export function useLiveTrainStatus(trainId?: string, options: {skipEmpty?: boole
     let active = true;
     setState(current => ({...current, loading: true, error: undefined}));
 
-    getLiveTrainStatus(trainId)
+    getLiveTrainStatus(trainId, {
+      forceRefresh: refreshCount > 0,
+      date: options.date,
+    })
       .then(status => {
         if (active) {
           setState({data: status, loading: false});
@@ -129,15 +136,23 @@ export function useLiveTrainStatus(trainId?: string, options: {skipEmpty?: boole
     return () => {
       active = false;
     };
-  }, [options.skipEmpty, trainId]);
+  }, [options.date, options.skipEmpty, refreshCount, trainId]);
 
-  return state;
+  return {
+    ...state,
+    refresh: () => {
+      if (trainId?.trim()) {
+        setRefreshCount(current => current + 1);
+      }
+    },
+  };
 }
 
 export function usePnrStatus(pnr = '', options: {skipEmpty?: boolean} = {}) {
   const [state, setState] = useState<RailwayQueryState<PnrStatus>>({
     loading: false,
   });
+  const [refreshCount, setRefreshCount] = useState(0);
 
   useEffect(() => {
     if (!pnr.trim()) {
@@ -153,7 +168,7 @@ export function usePnrStatus(pnr = '', options: {skipEmpty?: boolean} = {}) {
     let active = true;
     setState(current => ({...current, loading: true, error: undefined}));
 
-    getPnrStatus(pnr)
+    getPnrStatus(pnr, {forceRefresh: refreshCount > 0})
       .then(status => {
         if (active) {
           setState({data: status, loading: false});
@@ -168,21 +183,30 @@ export function usePnrStatus(pnr = '', options: {skipEmpty?: boolean} = {}) {
     return () => {
       active = false;
     };
-  }, [options.skipEmpty, pnr]);
+  }, [options.skipEmpty, pnr, refreshCount]);
 
-  return state;
+  return {
+    ...state,
+    refresh: () => {
+      if (pnr.trim()) {
+        setRefreshCount(current => current + 1);
+      }
+    },
+  };
 }
 
 export function useSeatAvailability(
   params: SeatAvailabilityParams,
   options: {skipEmpty?: boolean} = {},
 ) {
+  const {date, from, quota, to, trainId, travelClass} = params;
   const [state, setState] = useState<RailwayQueryState<SeatAvailability>>({
     loading: false,
   });
+  const [refreshCount, setRefreshCount] = useState(0);
 
   useEffect(() => {
-    if (!params.from?.trim() || !params.to?.trim() || !params.date?.trim()) {
+    if (!trainId?.trim() || !from?.trim() || !to?.trim() || !date?.trim()) {
       if (options.skipEmpty) {
         setState({loading: false});
         return;
@@ -190,7 +214,7 @@ export function useSeatAvailability(
 
       setState({
         loading: false,
-        error: 'Enter from, to, and date to check seat availability.',
+        error: 'Enter train, from, to, and date to check seat availability.',
       });
       return;
     }
@@ -198,7 +222,7 @@ export function useSeatAvailability(
     let active = true;
     setState(current => ({...current, loading: true, error: undefined}));
 
-    getSeatAvailability(params)
+    getSeatAvailability({date, from, quota, to, trainId, travelClass}, {forceRefresh: refreshCount > 0})
       .then(availability => {
         if (active) {
           setState({data: availability, loading: false});
@@ -214,14 +238,22 @@ export function useSeatAvailability(
       active = false;
     };
   }, [
+    date,
+    from,
     options.skipEmpty,
-    params.date,
-    params.from,
-    params.quota,
-    params.to,
-    params.trainId,
-    params.travelClass,
+    quota,
+    refreshCount,
+    to,
+    trainId,
+    travelClass,
   ]);
 
-  return state;
+  return {
+    ...state,
+    refresh: () => {
+      if (trainId?.trim() && from?.trim() && to?.trim() && date?.trim()) {
+        setRefreshCount(current => current + 1);
+      }
+    },
+  };
 }

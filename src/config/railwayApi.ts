@@ -40,8 +40,7 @@ const readRuntimeConfig = (key: string) => {
   return processLike?.env?.[key] ?? '';
 };
 
-const localRapidApiKey = 'e0a3daa66dmsh73f39d46112850dp1e2fe2jsn44a6294c67c9';
-const rapidApiKey = localRapidApiKey || readRuntimeConfig('e0a3daa66dmsh73f39d46112850dp1e2fe2jsn44a6294c67c9');
+const rapidApiKey = readRuntimeConfig('SURETRIP_RAPIDAPI_KEY');
 
 export const railwayApiConfig: RailwayApiConfig = {
   enabled: rapidApiKey.trim().length > 0,

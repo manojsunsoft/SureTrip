@@ -1,5 +1,5 @@
 import React from 'react';
-import {Image, Pressable, StatusBar, StyleSheet, Text, View} from 'react-native';
+import {Animated, Easing, Image, Pressable, StatusBar, StyleSheet, Text} from 'react-native';
 import type {NativeStackScreenProps} from '@react-navigation/native-stack';
 import {RootStackParamList} from '../navigation/types';
 import {useLanguage} from '../i18n/LanguageContext';
@@ -11,24 +11,69 @@ const suretripLogo = require('../Assets/icons/suretripLogo.webp');
 
 export function OnboardingScreen({navigation}: Props) {
   const {t} = useLanguage();
+  const contentProgress = React.useRef(new Animated.Value(0)).current;
+  const buttonProgress = React.useRef(new Animated.Value(0)).current;
+
+  React.useEffect(() => {
+    Animated.stagger(140, [
+      Animated.timing(contentProgress, {
+        toValue: 1,
+        duration: 620,
+        easing: Easing.out(Easing.cubic),
+        useNativeDriver: true,
+      }),
+      Animated.timing(buttonProgress, {
+        toValue: 1,
+        duration: 560,
+        easing: Easing.out(Easing.cubic),
+        useNativeDriver: true,
+      }),
+    ]).start();
+  }, [buttonProgress, contentProgress]);
+
+  const brandAnimatedStyle = {
+    opacity: contentProgress,
+    transform: [
+      {
+        translateY: contentProgress.interpolate({
+          inputRange: [0, 1],
+          outputRange: [-72, 0],
+        }),
+      },
+    ],
+  };
+  const buttonAnimatedStyle = {
+    opacity: buttonProgress,
+    transform: [
+      {
+        translateY: buttonProgress.interpolate({
+          inputRange: [0, 1],
+          outputRange: [56, 0],
+        }),
+      },
+    ],
+  };
+
   return (
     <Pressable
       accessibilityRole="button"
       style={styles.container}
       onPress={() => navigation.replace('Auth')}>
-      <StatusBar hidden />
+      <StatusBar translucent backgroundColor="transparent" barStyle="light-content" />
       <Image source={splashImage} style={styles.splash} />
-      <View style={styles.brandOverlay}>
+      <Animated.View style={[styles.brandOverlay, brandAnimatedStyle]}>
         <Image source={suretripLogo} style={styles.logo} />
         <Text style={styles.title}>SureTrip</Text>
         <Text style={styles.subtitle}>{t('appTagline')}</Text>
-      </View>
-      <Pressable
-        accessibilityRole="button"
-        style={styles.button}
-        onPress={() => navigation.replace('Auth')}>
-        <Text style={styles.buttonText}>{t('getStarted')}</Text>
-      </Pressable>
+      </Animated.View>
+      <Animated.View style={[styles.buttonWrap, buttonAnimatedStyle]}>
+        <Pressable
+          accessibilityRole="button"
+          style={styles.button}
+          onPress={() => navigation.replace('Auth')}>
+          <Text style={styles.buttonText}>{t('getStarted')}</Text>
+        </Pressable>
+      </Animated.View>
     </Pressable>
   );
 }
@@ -74,11 +119,13 @@ const styles = StyleSheet.create({
     maxWidth: 270,
     textAlign: 'center',
   },
-  button: {
+  buttonWrap: {
     position: 'absolute',
     left: 28,
     right: 28,
     bottom: 70,
+  },
+  button: {
     height: 54,
     borderRadius: 8,
     backgroundColor: '#FFFFFF',

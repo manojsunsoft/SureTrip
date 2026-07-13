@@ -110,6 +110,19 @@ const friendlyAuthError = (error: unknown) => {
       );
     }
 
+    if (error.message.includes('DEVELOPER_ERROR')) {
+      if (Platform.OS === 'ios') {
+        return (
+          'Google Sign-In iOS configuration was updated. Fully rebuild the app so the new URL scheme is installed.'
+        );
+      }
+
+      return (
+        'Google Sign-In Android configuration is incomplete. Add the debug SHA-1 fingerprint in Firebase Console, ' +
+        'download a fresh google-services.json, then rebuild the app.'
+      );
+    }
+
     if (error.message.includes('[auth/internal-error]')) {
       return (
         'Firebase Auth returned an internal error. Please confirm Email/Password sign-in is enabled ' +

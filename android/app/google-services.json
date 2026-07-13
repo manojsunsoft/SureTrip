@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "1098316256627",
+    "project_id": "suretrip-1920",
+    "storage_bucket": "suretrip-1920.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1098316256627:android:01bb46e3790f755bb7a106",
+        "android_client_info": {
+          "package_name": "com.suretrip.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1098316256627-9shpk9ppdv1a9psvg7gukbpu7ebo5e2c.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.suretrip.app",
+            "certificate_hash": "7ed43f6685ee49925f5f262a3139bd966aa58074"
+          }
+        },
+        {
+          "client_id": "1098316256627-if4p3if96unafamt0tp3f3rr0274qdg8.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD_JHU5Ur-dazbACv55nEYc2Smmsf6eXLI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1098316256627-if4p3if96unafamt0tp3f3rr0274qdg8.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "1098316256627-j5t491cq3jsb9g961djeap2n96c2a9m3.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.suretrip"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -14,7 +14,7 @@ export function SplashView() {
 
   return (
     <View style={styles.container}>
-      <StatusBar hidden />
+      <StatusBar translucent backgroundColor="transparent" barStyle="light-content" />
       <Image source={splashImage} style={styles.splash} />
       <View style={styles.brandOverlay}>
         <Image source={suretripLogo} style={styles.logo} />

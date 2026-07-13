@@ -22,6 +22,45 @@ const trainByCode = new Map(trains.map(train => [train.code, train]));
 
 const bracketCode = (value: string) => value.match(/\(([A-Z0-9]+)\)/)?.[1];
 
+export const searchStations = (query: string, limit = 6): ReferenceItem[] => {
+  const input = normalize(query);
+
+  if (input.length < 1) {
+    return [];
+  }
+
+  const results: ReferenceItem[] = [];
+  const seen = new Set<string>();
+
+  const addStation = (station: ReferenceItem) => {
+    if (seen.has(station.code) || results.length >= limit) {
+      return;
+    }
+
+    seen.add(station.code);
+    results.push(station);
+  };
+
+  const collect = (matches: (station: ReferenceItem) => boolean) => {
+    for (const station of stations) {
+      if (matches(station)) {
+        addStation(station);
+        if (results.length >= limit) {
+          return;
+        }
+      }
+    }
+  };
+
+  collect(station => station.code === input);
+  collect(station => station.code.startsWith(input));
+  collect(station => station.name.startsWith(input));
+  collect(station => station.name.includes(input));
+  collect(station => station.code.includes(input));
+
+  return results;
+};
+
 export const resolveStationCode = (value?: string) => {
   const input = normalize(value ?? '');
   if (!input) {
@@ -52,9 +91,63 @@ export const getStationName = (code?: string) => {
   return station?.name ?? code ?? '';
 };
 
+export const getStationLabel = (codeOrName?: string) => {
+  const code = resolveStationCode(codeOrName);
+  const station = stationByCode.get(code);
+
+  return station ? `${station.code} - ${station.name}` : codeOrName ?? '';
+};
+
 export const getTrainName = (code?: string) => {
   const train = trainByCode.get(String(code ?? '').trim());
   return train?.name ?? code ?? '';
+};
+
+export const searchTrains = (query: string, limit = 7): ReferenceItem[] => {
+  const normalizedInput = normalize(query);
+  const input = normalizedInput.match(/^([A-Z0-9]+)\s*[-·]/)?.[1] ?? normalizedInput;
+
+  if (input.length < 1) {
+    return [];
+  }
+
+  const results: ReferenceItem[] = [];
+  const seen = new Set<string>();
+
+  const addTrain = (train: ReferenceItem) => {
+    if (seen.has(train.code) || results.length >= limit) {
+      return;
+    }
+
+    seen.add(train.code);
+    results.push(train);
+  };
+
+  const collect = (matches: (train: ReferenceItem) => boolean) => {
+    for (const train of trains) {
+      if (matches(train)) {
+        addTrain(train);
+        if (results.length >= limit) {
+          return;
+        }
+      }
+    }
+  };
+
+  collect(train => train.code === input);
+  collect(train => train.code.startsWith(input));
+  collect(train => train.name.startsWith(input));
+  collect(train => train.name.includes(input));
+  collect(train => train.code.includes(input));
+
+  return results;
+};
+
+export const getTrainLabel = (codeOrName?: string) => {
+  const code = resolveTrainCode(codeOrName);
+  const train = trainByCode.get(code);
+
+  return train ? `${train.code} - ${train.name}` : codeOrName ?? '';
 };
 
 export const resolveTrainCode = (value?: string) => {
@@ -68,6 +161,11 @@ export const resolveTrainCode = (value?: string) => {
   const bracketedCode = bracketCode(input);
   if (bracketedCode && trainByCode.has(bracketedCode)) {
     return bracketedCode;
+  }
+
+  const labelCode = rawInput.match(/^([A-Za-z0-9]+)\s*[-·]/)?.[1];
+  if (labelCode && trainByCode.has(labelCode)) {
+    return labelCode;
   }
 
   if (trainByCode.has(rawInput)) {

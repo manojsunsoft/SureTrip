@@ -15,8 +15,9 @@ export type ApiField = {
 export type TrainClass = {
   label: string;
   status: string;
-  tone: 'green' | 'orange' | 'red';
+  tone: 'green' | 'yellow' | 'orange' | 'red' | 'blue';
   quota?: string;
+  isTatkal?: boolean;
   fare?: string;
   prediction?: string;
   updatedAgo?: string;
@@ -30,6 +31,7 @@ export type Train = {
   fromCityName?: string;
   toCityName?: string;
   runningDays?: string;
+  hasTatkal?: boolean;
   depart: string;
   arrive: string;
   duration: string;

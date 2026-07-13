@@ -3,12 +3,6 @@ import {firebaseWebConfig} from '../config/firebaseWeb';
 import stationsJson from '../data/Stations_list.json';
 import trainsJson from '../data/Trains_List.json';
 
-type CacheDoc<T> = {
-  data: T;
-  expiresAtMs: number;
-  updatedAtMs: number;
-};
-
 type FirestoreValue =
   | {stringValue: string}
   | {integerValue: string}

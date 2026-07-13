@@ -1,4 +1,4 @@
-package com.suretrip
+package com.suretrip.app
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate

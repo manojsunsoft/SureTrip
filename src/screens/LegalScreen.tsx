@@ -22,13 +22,19 @@ export function LegalScreen({navigation, route}: Props) {
   };
 
   return (
-    <Screen padded={false}>
-      <Header title={pageTitles[route.params.page]} subtitle={page.updated} onBack={navigation.goBack} />
+    <Screen padded={false}
+              backgroundTopColor={colors.primaryButtonColor}
+              backgroundBottomColor={colors.soft}
+              backgroundTopRatio={0.25}>
+    
+    
+    
+      <Header title={pageTitles[route.params.page]} subtitle={t(page.updatedKey)} onBack={navigation.goBack} />
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         {page.sections.map(section => (
-          <Card key={section.heading} style={styles.card}>
-            <Text style={styles.heading}>{section.heading}</Text>
-            <Text style={styles.body}>{section.body}</Text>
+          <Card key={section.headingKey} style={styles.card}>
+            <Text style={styles.heading}>{t(section.headingKey)}</Text>
+            <Text style={styles.body}>{t(section.bodyKey)}</Text>
           </Card>
         ))}
       </ScrollView>
